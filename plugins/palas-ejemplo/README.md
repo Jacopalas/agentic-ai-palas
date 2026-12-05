@@ -1,4 +1,4 @@
-# Palas-Ejemplo — Plugin de Ejemplo
+# palas-ejemplo — Plugin de Ejemplo
 
 Un plugin completo de ejemplo que demuestra las opciones de extensión de Claude Code.
 

@@ -1,4 +1,4 @@
-# Palas-Security — Escaneo de Seguridad
+# palas-security — Escaneo de Seguridad
 
 Habilidades de IA para tu negocio y proyectos relacionadas con seguridad.
 

@@ -4,7 +4,7 @@ Para instalar un plugin y comprobar que aparece en tu cliente, sigue el [manual 
 
 | Habilidad | Herramientas |
 | --- | --- |
-| Multi Harness | Python 3.11 o posterior y uv |
+| palas-multi-harness | Python 3.11 o posterior y uv |
 | palas-basic · quitar marcas de NotebookLM | Python 3.11 o posterior y uv |
 | palas-basic · corregir Markdown | Python 3.11 o posterior, uv, Node.js y pnpm |
 | palas-git · crear commits | Git |

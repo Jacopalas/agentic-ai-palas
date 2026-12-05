@@ -1,4 +1,4 @@
-# Palas-Git — Herramientas de Control de Versiones
+# palas-git — Herramientas de Control de Versiones
 
 Habilidades de IA para tu negocio y proyectos que te ayudan a trabajar con git.
 

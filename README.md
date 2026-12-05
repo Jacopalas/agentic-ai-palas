@@ -8,7 +8,7 @@ Palas reúne habilidades para la productividad personal y las tareas de negocio,
 
 | Plugin | Para qué sirve | Dónde instalarlo |
 | --- | --- | --- |
-| [Multi Harness](./plugins/palas-multi-harness/README.md) | Compartir instrucciones, reglas y habilidades de proyecto | Claude Code y Codex |
+| [palas-multi-harness](./plugins/palas-multi-harness/README.md) | Compartir instrucciones, reglas y habilidades de proyecto | Claude Code y Codex |
 | [palas-basic](./plugins/palas-basic/README.md) | Corregir Markdown y quitar marcas de agua de NotebookLM | Claude Code |
 | [palas-git](./plugins/palas-git/README.md) | Preparar commits con mensajes convencionales | Claude Code |
 | [palas-security](./plugins/palas-security/README.md) | Buscar secretos y patrones de código peligrosos | Claude Code |

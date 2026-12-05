@@ -1,6 +1,6 @@
 # Instalar plugins de Palas
 
-Elige un plugin del [catálogo de Palas](../README.md#catálogo) y el cliente donde vas a usarlo. Los ejemplos utilizan **Multi Harness** porque está disponible en los dos clientes. En Claude Code puedes seguir los mismos pasos para cualquiera de los plugins de Palas. Para probar únicamente la instalación puedes trabajar en una carpeta vacía y terminar al comprobar el plugin en la lista de instalados.
+Elige un plugin del [catálogo de Palas](../README.md#catálogo) y el cliente donde vas a usarlo. Los ejemplos utilizan `palas-multi-harness` porque está disponible en los dos clientes. En Claude Code puedes seguir los mismos pasos para cualquiera de los plugins de Palas. Para probar únicamente la instalación puedes trabajar en una carpeta vacía y terminar al comprobar el plugin en la lista de instalados.
 
 | Desde dónde quieres instalar | Ir a |
 | --- | --- |
@@ -22,7 +22,7 @@ Para añadir el catálogo desde GitHub necesitas conexión a Internet. Si el cli
    claude plugin marketplace add Jacopalas/agentic-ai-palas
    ```
 
-3. Instala el plugin elegido para tu usuario y consulta la lista. Para Multi Harness:
+3. Este ejemplo instala `palas-multi-harness` para tu usuario y muestra la lista de plugins instalados.
 
    ```sh
    claude plugin install palas-multi-harness@palas-plugins-official
@@ -78,7 +78,7 @@ La [captura del gestor de plugins](../assets/install-screenshot.png) muestra có
 
 1. Abre el entorno **local** de Codex en la app y entra en **Plugins**. Busca el catálogo **Palas**.
 2. Si falta, abre **Add → Add a marketplace**. En **Source**, escribe `Jacopalas/agentic-ai-palas`, deja los campos opcionales **Git ref** y **Sparse paths** vacíos y pulsa **Add marketplace**. Si tu versión no ofrece esa opción, puedes registrar el catálogo con el paso 2 de [Codex CLI](#codex-cli) y volver a abrir **Plugins**.
-3. Selecciona **Palas → Multi Harness → Install**. Busca el plugin entre los instalados y abre su ficha. Verlo en los resultados de búsqueda solo confirma que está disponible.
+3. En **Palas**, abre **Multi Harness** (nombre visible de `palas-multi-harness`) y pulsa **Install**. Busca el plugin entre los instalados y abre su ficha. Verlo en los resultados de búsqueda solo confirma que está disponible.
 4. Para retirarlo, abre las acciones del plugin instalado y selecciona **Uninstall**. Comprueba que vuelve a ofrecer **Install**. La opción **Disable** conserva la instalación y desactiva el plugin.
 
 [Directorio de plugins de Codex](https://developers.openai.com/codex/plugins) · [Catálogos locales y de repositorio](https://developers.openai.com/codex/plugins/build)

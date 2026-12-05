@@ -1,8 +1,8 @@
-# Multi Harness
+# palas-multi-harness
 
 Comparte instrucciones, reglas y habilidades de un proyecto entre Claude Code y Codex. Instala `palas-multi-harness` en cada cliente desde el que quieras gestionar el proyecto.
 
-**[Instalar, comprobar o desinstalar Multi Harness](../../doc/instalacion.md)**. El manual incluye las dos CLI y las dos apps de escritorio. Para comprobar únicamente la instalación, basta con verlo en la lista de plugins instalados.
+**[Instalar, comprobar o desinstalar palas-multi-harness](../../doc/instalacion.md)**. El manual incluye las dos CLI y las dos apps de escritorio. Para comprobar únicamente la instalación, basta con verlo en la lista de plugins instalados.
 
 ## Primer uso
 

@@ -1,4 +1,4 @@
-# Palas-Basic — Herramientas Comunes
+# palas-basic — Herramientas Comunes
 
 Habilidades de IA para tu negocio y proyectos: herramientas básicas comunes que pueden reutilizarse en cualquier contexto.
 
