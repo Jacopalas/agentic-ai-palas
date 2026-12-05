@@ -16,26 +16,9 @@ Palas reúne habilidades para la productividad personal y las tareas de negocio,
 
 ![Herramientas comunes de Palas para tus proyectos](./assets/infographic.svg)
 
-## Primer uso
+## Usar un plugin
 
-Si quieres compartir un proyecto entre Claude Code y Codex, empieza por la [guía de Multi Harness](./plugins/palas-multi-harness/README.md). Allí puedes elegir entre revisar un proyecto existente e inicializar uno nuevo.
-
-Cada habilidad tiene sus propios [requisitos de ejecución](./doc/dependencias.md). La instalación desde el catálogo se puede comprobar antes de preparar esas herramientas.
-
-<details>
-<summary>Opcional: crear un archivo de instrucciones para Claude Code</summary>
-
-Si estás instalando o probando un plugin, puedes saltarte este apartado. Sigue el [manual de instalación](./doc/instalacion.md).
-
-Usa esta plantilla si quieres escribir indicaciones que Claude Code pueda consultar al trabajar en tu proyecto, por ejemplo, qué comando usar para ejecutar las pruebas. En un proyecto nuevo, el script crea `.claude/CLAUDE.md` con un apartado «Notas del proyecto» que puedes editar. Si ya tienes un archivo de instrucciones de Claude Code, lo conserva.
-
-Para crear la plantilla, ejecuta este comando desde la carpeta del proyecto en Bash (Git Bash en Windows):
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/Jacopalas/agentic-ai-palas/main/starter/minimal-install.sh | bash
-```
-
-</details>
+Abre la ficha del plugin que hayas instalado en el [catálogo](#catálogo). Cada ficha explica cómo invocar sus habilidades y qué herramientas necesitas para ejecutarlas. [Requisitos por habilidad](./doc/dependencias.md)
 
 ## Contribuir al proyecto
 

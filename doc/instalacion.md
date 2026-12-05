@@ -1,6 +1,6 @@
 # Instalar plugins de Palas
 
-Elige el cliente que usas. Cada apartado cubre la instalación, la comprobación y la desinstalación de **Multi Harness**. Para probar únicamente la instalación puedes trabajar en una carpeta vacía y terminar al comprobar el plugin en la lista de instalados.
+Elige un plugin del [catálogo de Palas](../README.md#catálogo) y el cliente donde vas a usarlo. Los ejemplos utilizan **Multi Harness** porque está disponible en los dos clientes. En Claude Code puedes seguir los mismos pasos para cualquiera de los plugins de Palas. Para probar únicamente la instalación puedes trabajar en una carpeta vacía y terminar al comprobar el plugin en la lista de instalados.
 
 | Desde dónde quieres instalar | Ir a |
 | --- | --- |
@@ -9,7 +9,7 @@ Elige el cliente que usas. Cada apartado cubre la instalación, la comprobación
 | Pestaña Code de la app Claude | [Claude Desktop](#claude-desktop) |
 | Entorno local de Codex en la app de escritorio | [Codex Desktop](#codex-desktop) |
 
-El **origen** que se añade es `Jacopalas/agentic-ai-palas`. Una vez añadido, el **catálogo** se identifica como `palas-plugins-official` y puede mostrarse como **Palas**. El **plugin** aparece como **Multi Harness** o `palas-multi-harness`. Basta con registrar el catálogo una vez en cada entorno. La instalación descarga el plugin; puedes decidir cuándo usarlo en un proyecto.
+El **origen** que se añade es `Jacopalas/agentic-ai-palas`. Una vez añadido, el **catálogo** se identifica como `palas-plugins-official` y puede mostrarse como **Palas**. Basta con registrar el catálogo una vez en cada entorno. La instalación descarga el plugin; puedes decidir cuándo usarlo en un proyecto.
 
 Para añadir el catálogo desde GitHub necesitas conexión a Internet. Si el cliente indica que falta Git, instala [Git](https://git-scm.com/downloads) y vuelve a abrirlo.
 
@@ -22,14 +22,14 @@ Para añadir el catálogo desde GitHub necesitas conexión a Internet. Si el cli
    claude plugin marketplace add Jacopalas/agentic-ai-palas
    ```
 
-3. Instala Multi Harness para tu usuario y consulta la lista.
+3. Instala el plugin elegido para tu usuario y consulta la lista. Para Multi Harness:
 
    ```sh
    claude plugin install palas-multi-harness@palas-plugins-official
    claude plugin list
    ```
 
-   Busca `palas-multi-harness@palas-plugins-official` con ámbito `user` y estado `enabled`. Para instalar otro plugin del [catálogo](../README.md#catálogo), sustituye solo el nombre anterior a `@`.
+   Busca `palas-multi-harness@palas-plugins-official` con ámbito `user` y estado `enabled`. Si has elegido otro plugin, usa su nombre antes de `@` tanto al instalarlo como al desinstalarlo.
 4. Si quieres desinstalarlo, ejecuta:
 
    ```sh
@@ -69,7 +69,7 @@ Para añadir el catálogo desde GitHub necesitas conexión a Internet. Si el cli
 
 1. Abre la pestaña **Code** de Claude Desktop y elige una sesión **local**. Junto al cuadro de mensaje, pulsa **+** y elige **Add plugins**, o **Plugins → Browse plugins / Manage plugins**, según tu versión.
 2. Si Palas todavía no aparece, abre la gestión de **Marketplaces** y añade `Jacopalas/agentic-ai-palas`. Si ves **Add → Add marketplace** y el formulario pide una URL, introduce `https://github.com/Jacopalas/agentic-ai-palas` y confirma.
-3. En el catálogo de Palas, busca `palas-multi-harness`, abre su ficha y pulsa **Install**. Elige **Install for you** si aparece el selector de ámbito. Abre **Manage plugins** y comprueba que figura instalado y habilitado.
+3. En el catálogo de Palas, busca el plugin elegido (por ejemplo, `palas-multi-harness`), abre su ficha y pulsa **Install**. Elige **Install for you** si aparece el selector de ámbito. Abre **Manage plugins** y comprueba que figura instalado y habilitado.
 4. Para retirarlo, selecciona el plugin instalado, pulsa **Uninstall** y confirma. Vuelve al catálogo: la ficha debe volver a ofrecer **Install**.
 
 La [captura del gestor de plugins](../assets/install-screenshot.png) muestra cómo añadir Palas en una interfaz con la pestaña **Marketplaces**. La interfaz varía según la versión y las políticas de la cuenta. Las instalaciones de cuenta en Chat o Cowork pueden tener otro alcance. [Claude Code en Desktop](https://code.claude.com/docs/en/desktop#install-plugins) · [Ámbitos de instalación](./ámbitos.md)
@@ -101,4 +101,4 @@ Comprueba en la lista de marketplaces que Palas procede de `Jacopalas/agentic-ai
 - Claude Code: `claude plugin marketplace update palas-plugins-official`
 - Codex: `codex plugin marketplace upgrade palas-plugins-official`
 
-Si la lista ya muestra el plugin instalado, puedes terminar aquí. Para ejecutarlo por primera vez, abre una sesión nueva en la carpeta de tu proyecto y sigue la [guía de Multi Harness](../plugins/palas-multi-harness/README.md#primer-uso).
+Si la lista ya muestra el plugin instalado, puedes terminar aquí. Para ejecutarlo por primera vez, abre una sesión nueva en la carpeta de tu proyecto y sigue las instrucciones de su ficha en el [catálogo](../README.md#catálogo).
