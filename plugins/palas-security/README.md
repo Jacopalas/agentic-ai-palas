@@ -2,6 +2,18 @@
 
 Habilidades de IA para tu negocio y proyectos relacionadas con seguridad.
 
+## Instalación en Claude Code
+
+Añade el catálogo de Palas una vez e instala `palas-security` desde la terminal:
+
+```sh
+claude plugin marketplace add Jacopalas/agentic-ai-palas
+claude plugin install palas-security@palas-plugins-official
+claude plugin list
+```
+
+Busca `palas-security@palas-plugins-official` en la lista de instalados. [Instalación en escritorio y desinstalación](../../doc/instalacion.md)
+
 ## Estructura
 
 ```

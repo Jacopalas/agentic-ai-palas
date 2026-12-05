@@ -2,6 +2,18 @@
 
 Un plugin completo de ejemplo que demuestra las opciones de extensión de Claude Code.
 
+## Instalación en Claude Code
+
+Añade el catálogo de Palas una vez e instala `palas-ejemplo` desde la terminal:
+
+```sh
+claude plugin marketplace add Jacopalas/agentic-ai-palas
+claude plugin install palas-ejemplo@palas-plugins-official
+claude plugin list
+```
+
+Busca `palas-ejemplo@palas-plugins-official` en la lista de instalados. [Instalación en escritorio y desinstalación](../../doc/instalacion.md)
+
 ## Estructura
 
 ```
@@ -56,7 +68,7 @@ version: 1.0.0
 | Tipo | Invocación | Uso |
 |------|------------|-----|
 | Comando | Usuario escribe `/comando` | Acciones explícitas solicitadas |
-| Habilidad | Claude decide automáticamente | Guía contextual incorporada |
+| Habilidad | Claude la reconoce o el usuario la invoca | Guía contextual incorporada |
 
 ### Servidores MCP (`.mcp.json`)
 
@@ -82,9 +94,9 @@ Configura integración con herramientas externas mediante Model Context Protocol
 
 ## Uso
 
-- `/example-command [args]` — Ejecuta el comando slash de ejemplo
+- `/palas-ejemplo:example-command <argumento>` — Ejecuta el comando slash de ejemplo
 - La habilidad de ejemplo se activa según el contexto de la tarea
-- El MCP de ejemplo se activa según el contexto de la tarea
+- El archivo MCP muestra una URL de ejemplo. Para usarlo, configura un servidor real.
 
 ## Crear Tu Propio Plugin
 

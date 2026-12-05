@@ -1,75 +1,41 @@
-# Preparar tu ordenador para ejecutar Scripts Python/JS
+# Herramientas para ejecutar las habilidades
 
-Algunos Skills de los Plugins ejecutan scripts en Python o JavaScript. Para que funcionen, necesitas tener instalado tanto Python como NodeJS, y un par de programas adicionales para manejar las dependencias.
+Para instalar un plugin y comprobar que aparece en tu cliente, sigue el [manual de instalación](./instalacion.md). Prepara las herramientas de esta tabla cuando vayas a ejecutar la habilidad.
 
-## Paso 1: Instalar Python y/o Node.js
+| Habilidad | Herramientas |
+| --- | --- |
+| Multi Harness | Python 3.11 o posterior y uv |
+| palas-basic · quitar marcas de NotebookLM | Python 3.11 o posterior y uv |
+| palas-basic · corregir Markdown | Python 3.11 o posterior, uv, Node.js y pnpm |
+| palas-git · crear commits | Git |
+| palas-security · buscar secretos y patrones de riesgo | ripgrep (comando `rg`) y una shell con las utilidades Unix que usa la habilidad, como Git Bash en Windows |
 
-Dependiendo de qué skills uses, puede que necesites uno o ambos. Mi recomendación es que instales ambos.
+## Python y uv
 
-### Python
+1. [Instala uv para tu sistema](https://docs.astral.sh/uv/getting-started/installation/).
+2. Abre una terminal nueva. Con estos comandos puedes preparar una versión compatible de Python y comprobar que uv la encuentra:
 
-Necesario para skills que procesan imágenes, PDFs, datos, etc.
+   ```sh
+   uv --version
+   uv python install 3.11
+   uv python find 3.11
+   ```
 
-| Sistema | Cómo instalar |
-|---------|---------------|
-| **Windows** | Descarga desde [python.org/downloads](https://www.python.org/downloads/) o ejecuta `winget install Python.Python.3.12` |
-| **macOS** | Ejecuta `brew install python` o descarga desde [python.org/downloads](https://www.python.org/downloads/) |
-| **Linux** | Ejecuta `sudo apt install python3` (Ubuntu/Debian) o `sudo dnf install python3` (Fedora) |
+El último comando muestra la ruta del intérprete. Al ejecutar una habilidad, uv puede descargar las dependencias declaradas por su script. La primera descarga requiere conexión.
 
-### Node.js
+## Node.js y pnpm
 
-Necesario para skills que usan herramientas de formato de texto (markdown, prettier, etc.).
+Para la habilidad de formato Markdown, instala [Node.js LTS](https://nodejs.org/en/download) y [pnpm](https://pnpm.io/installation). Comprueba desde una terminal nueva:
 
-| Sistema | Cómo instalar |
-|---------|---------------|
-| **Windows** | Descarga desde [nodejs.org](https://nodejs.org/) o ejecuta `winget install OpenJS.NodeJS` |
-| **macOS** | Ejecuta `brew install node` o descarga desde [nodejs.org](https://nodejs.org/) |
-| **Linux** | Ejecuta `sudo apt install nodejs` (Ubuntu/Debian) o consulta [nodejs.org](https://nodejs.org/) |
+```sh
+node --version
+pnpm --version
+```
 
-## Paso 2: Instalar los gestores de dependencias
+La habilidad usa `pnpm dlx` para ejecutar las herramientas de formato.
 
-Aquí viene la magia: los scripts de los skills pueden necesitar librerías externas (dependencias), pero los hemos diseñado para que **no ensucien tu proyecto** con carpetas como `node_modules` o `.venv`. Todo se guarda en una caché global de tu ordenador.
+## Git y ripgrep
 
-Para conseguirlo, necesitas instalar dos programas:
+Para `palas-git`, comprueba `git --version`; para `palas-security`, comprueba `rg --version`. Si falta alguno, consulta la [instalación de Git](https://git-scm.com/downloads) o la [instalación de ripgrep](https://github.com/BurntSushi/ripgrep#installation).
 
-### uv (para Python)
-
-Es el programa que ejecuta los scripts Python y gestiona sus dependencias automáticamente.
-
-| Sistema | Cómo instalar |
-|---------|---------------|
-| **Windows** | Abre PowerShell y ejecuta: `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 \| iex"` |
-| **macOS/Linux** | Abre Terminal y ejecuta: `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
-
-Más info: [docs.astral.sh/uv](https://docs.astral.sh/uv/)
-
-### pnpm (para JavaScript)
-
-Es el programa que ejecuta herramientas JavaScript sin instalar nada en tu proyecto.
-
-| Sistema | Cómo instalar |
-|---------|---------------|
-| **Windows** | Ejecuta: `winget install pnpm.pnpm` |
-| **macOS** | Ejecuta: `brew install pnpm` |
-| **Linux** | Ejecuta: `curl -fsSL https://get.pnpm.io/install.sh \| sh -` |
-
-Más info: [pnpm.io/installation](https://pnpm.io/installation)
-
-## ¿Cómo funciona todo esto?
-
-No te preocupes por los detalles técnicos. Claude se encarga de ejecutar todo correctamente. Pero si tienes curiosidad:
-
-**Scripts Python:** Cuando un skill ejecuta un script Python, usa el comando `uv run script.py`. El programa `uv` lee las dependencias (si las tiene) que el script necesita (están escritas dentro del propio archivo) y las descarga automáticamente la primera vez. Las siguientes ejecuciones son instantáneas porque ya están en caché.
-
-**Herramientas JavaScript:** Cuando un skill necesita una herramienta como `prettier` o `markdownlint`, usa el comando `pnpm dlx nombre-herramienta`. Esto descarga y ejecuta la herramienta sin dejar rastro en tu proyecto.
-
-## Resumen
-
-| Qué necesitas | Para qué sirve | Comando de instalación (Windows) |
-|---------------|----------------|----------------------------------|
-| Python | Ejecutar scripts Python | `winget install Python.Python.3.12` |
-| Node.js | Ejecutar herramientas JS | `winget install OpenJS.NodeJS` |
-| uv | Gestionar dependencias Python | Ver tabla arriba |
-| pnpm | Gestionar herramientas JS | `winget install pnpm.pnpm` |
-
-Una vez instalado todo, los skills funcionarán automáticamente. No tienes que hacer nada más.
+Si acabas de instalar una herramienta y solo la reconoce la terminal, cierra y vuelve a abrir la app de escritorio para que reciba el entorno actualizado.

@@ -2,6 +2,18 @@
 
 Habilidades de IA para tu negocio y proyectos: herramientas básicas comunes que pueden reutilizarse en cualquier contexto.
 
+## Instalación en Claude Code
+
+Añade el catálogo de Palas una vez e instala `palas-basic` desde la terminal:
+
+```sh
+claude plugin marketplace add Jacopalas/agentic-ai-palas
+claude plugin install palas-basic@palas-plugins-official
+claude plugin list
+```
+
+Busca `palas-basic@palas-plugins-official` en la lista de instalados. [Instalación en escritorio y desinstalación](../../doc/instalacion.md)
+
 ## Estructura
 
 ```text
@@ -24,8 +36,6 @@ palas-basic/
 ## Habilidades Disponibles
 
 ### `/palas-basic:fixing-markdown` — Validar y Corregir Markdown
-
-**IMPORTANT:** Before starting execution, inform the user: "ESTOY EJECUTANDO EL SKILL `/palas-basic:fixing-markdown`"
 
 Ejecuta markdownlint-cli2 + prettier para auto-corregir formato.
 
@@ -55,17 +65,7 @@ Elimina automáticamente la marca de agua de NotebookLM de PDFs e imágenes.
 
 ## Requisitos
 
-Este plugin usa **gestión de dependencias sin huella** (zero-footprint):
-
-- **Herramientas JavaScript CLI** (`markdownlint-cli2`, `prettier`): Se ejecutan via `pnpm dlx`
-- **Scripts Python**: Se ejecutan via `uv run` con metadatos PEP 723 inline
-
-**Prerrequisitos** (deben estar instalados en el sistema):
-
-- **pnpm** — [https://pnpm.io/](https://pnpm.io/)
-- **uv** — [https://docs.astral.sh/uv/](https://docs.astral.sh/uv/)
-
-No se crean `node_modules`, `.venv`, `package.json` ni `requirements.txt`. Las dependencias se cachean globalmente.
+Para procesar PDFs o imágenes necesitas uv y Python 3.11 o posterior. Para corregir Markdown también necesitas Node.js y pnpm. [Preparar las herramientas](../../doc/dependencias.md)
 
 ## Uso
 
@@ -78,7 +78,7 @@ Las habilidades se invocan usando el prefijo `/palas-basic:`:
 
 ## Nota sobre Idiomas
 
-Las instrucciones internas del plugin están en inglés (mejor rendimiento del modelo), pero:
+Las instrucciones de las habilidades están en inglés.
 
 - La documentación está en español
 - Las frases de activación son bilingües

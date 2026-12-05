@@ -2,6 +2,18 @@
 
 Habilidades de IA para tu negocio y proyectos que te ayudan a trabajar con git.
 
+## Instalación en Claude Code
+
+Añade el catálogo de Palas una vez e instala `palas-git` desde la terminal:
+
+```sh
+claude plugin marketplace add Jacopalas/agentic-ai-palas
+claude plugin install palas-git@palas-plugins-official
+claude plugin list
+```
+
+Busca `palas-git@palas-plugins-official` en la lista de instalados. [Instalación en escritorio y desinstalación](../../doc/instalacion.md)
+
 ## Estructura
 
 ```
@@ -63,8 +75,8 @@ Crea commits de git con mensajes bien estructurados siguiendo Conventional Commi
 
 ## Reglas de Seguridad
 
-1. **Nunca usa `git add -A`** — staged archivos específicos
-2. **Nunca hace commit de secretos** — omite `.env`, credenciales
+1. **Añade archivos concretos** — revisa qué cambios entrarán en el commit
+2. **Revisa los archivos sensibles** — comprueba el contenido preparado antes de confirmar el commit
 3. **Nunca hace push automático** — solo commit, el usuario hace push
 4. **Nunca salta hooks** — deja que pre-commit hooks se ejecuten
 

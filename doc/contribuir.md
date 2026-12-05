@@ -70,7 +70,7 @@ Si tu habilidad necesita scripts, añádelos en un subdirectorio `scripts/`.
 
 ### 4. Idioma
 
-El contenido interno del SKILL.md (instrucciones que ejecuta Claude) debe estar en inglés para máxima fiabilidad. Las trigger phrases deben ser bilingües.
+El contenido interno del SKILL.md (instrucciones que ejecuta Claude) debe estar en inglés por convención del proyecto. Las trigger phrases deben ser bilingües.
 
 ### 5. Probar tu habilidad
 
@@ -119,7 +119,7 @@ claude --plugin-dir ./plugins/palas-basic --plugin-dir ./plugins/palas-git
 
 1. Haz cambios en tu plugin (SKILL.md, scripts, etc.)
 2. Reinicia Claude Code con `--plugin-dir`
-3. Prueba el skill completo: `/palas:nombre-de-tu-skill`
+3. Prueba el skill completo: `/palas-tu-plugin:tu-skill`
 4. Repite hasta que funcione correctamente
 
 ### Ejecutar scripts directamente
