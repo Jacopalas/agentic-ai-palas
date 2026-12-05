@@ -10,7 +10,7 @@
     {
       "name": "palas-basic",
       "description": "Habilidades de IA para tu negocio y proyectos: herramientas básicas comunes reutilizables en cualquier contexto. Incluye corrección de markdown y eliminación de marcas de agua de NotebookLM.",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "author": {
         "name": "Jacopalas"
       },
@@ -29,7 +29,7 @@
     {
       "name": "palas-security",
       "description": "Habilidades de IA relacionadas con seguridad para tu negocio y proyectos. Incluye escaneo de secretos, vulnerabilidades y patrones de código peligrosos.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": {
         "name": "Jacopalas"
       },
@@ -48,7 +48,7 @@
     {
       "name": "palas-git",
       "description": "Habilidades de IA para trabajar con git en tu negocio y proyectos. Incluye commits bien estructurados con formato convencional.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": {
         "name": "Jacopalas"
       },
@@ -65,8 +65,8 @@
     },
     {
       "name": "palas-ejemplo",
-      "description": "Ejemplo de plugin para Claude Code con un comando, una habilidad y una configuración MCP",
-      "version": "1.0.0",
+      "description": "Ejemplo de habilidad, comando y herramienta MCP de eco local",
+      "version": "1.1.0",
       "author": {
         "name": "Anthropic",
         "email": "support@anthropic.com"

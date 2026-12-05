@@ -1,6 +1,12 @@
 {
-  "example-server": {
-    "type": "http",
-    "url": "https://mcp.example.com/api"
+  "mcpServers": {
+    "palas-ejemplo": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--script",
+        "${CLAUDE_PLUGIN_ROOT}/scripts/echo_server.py"
+      ]
+    }
   }
 }

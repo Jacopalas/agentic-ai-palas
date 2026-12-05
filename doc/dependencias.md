@@ -7,6 +7,7 @@ Para instalar un plugin y comprobar que aparece en tu cliente, sigue el [manual 
 | palas-multi-harness | Python 3.11 o posterior y uv |
 | palas-basic · quitar marcas de NotebookLM | Python 3.11 o posterior y uv |
 | palas-basic · corregir Markdown | Python 3.11 o posterior, uv, Node.js y pnpm |
+| palas-ejemplo · usar el eco MCP | uv y Python 3.11 o posterior. El servidor se ejecuta en tu ordenador |
 | palas-git · crear commits | Git |
 | palas-security · buscar secretos y patrones de riesgo | ripgrep (comando `rg`) y una shell con las utilidades Unix que usa la habilidad, como Git Bash en Windows |
 

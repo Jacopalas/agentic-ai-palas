@@ -14,6 +14,21 @@ claude plugin list
 
 Busca `palas-basic@palas-plugins-official` en la lista de instalados. [Instalación en escritorio y desinstalación](../../doc/instalacion.md)
 
+## Instalación en Codex
+
+```sh
+codex plugin marketplace add Jacopalas/agentic-ai-palas
+codex plugin add palas-basic@palas-plugins-official
+codex plugin list --marketplace palas-plugins-official --json
+```
+
+En una sesión nueva, escribe en el cuadro de mensaje:
+
+```text
+$fixing-markdown docs/
+$removing-notebooklm diapositiva.png
+```
+
 ## Estructura
 
 ```text

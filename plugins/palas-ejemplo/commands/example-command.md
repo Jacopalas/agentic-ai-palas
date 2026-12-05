@@ -17,7 +17,7 @@ The user invoked this command with: $ARGUMENTS
 When this command is invoked:
 
 1. Parse the arguments provided by the user
-2. Perform the requested action using allowed tools
+2. For an echo request, call the bundled `echo` MCP tool with the supplied text. For other tasks, perform the requested action within the user's scope.
 3. Report results back to the user
 
 ## Frontmatter Options Reference
@@ -32,6 +32,6 @@ Commands support these frontmatter fields:
 ## Example Usage
 
 ```
-/example-command my-argument
-/example-command arg1 arg2
+/palas-ejemplo:example-command my-argument
+/palas-ejemplo:example-command arg1 arg2
 ```

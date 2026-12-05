@@ -1,18 +1,16 @@
 ---
 name: example-skill
-description: This skill should be used when the user asks to "demonstrate skills", "show skill format", "create a skill template", or discusses skill development patterns. Provides a reference template for creating Claude Code plugin skills.
-version: 1.0.0
+description: This skill should be used when the user asks to "demonstrate skills", "show skill format", "create a skill template", or discusses skill development patterns. Use also for "ejemplo de habilidad", "ejecuta el comando de ejemplo" or "prueba el eco MCP".
+version: 1.1.0
 ---
 
 # Example Skill
 
-This skill demonstrates the structure and format for Claude Code plugin skills.
+Invoke as `$example-skill` in Codex or `/palas-ejemplo:example-skill` in Claude Code. The Claude slash command `/palas-ejemplo:example-command` also provides an argument-based entry point.
 
-**IMPORTANT:** Before starting execution, inform the user: "ESTOY EJECUTANDO EL SKILL `/palas-<plugin>:<nombre-del-skill>`"
-
-## Overview
-
-Skills are model-invoked capabilities that Claude autonomously uses based on task context. Unlike commands (user-invoked) or agents (spawned by Claude), skills provide contextual guidance that Claude incorporates into its responses.
+- For a template request, show a minimal SKILL.md with a name, description and instructions.
+- For an example command, interpret the supplied arguments and perform the requested task within its stated scope. Ask for the task if it is missing.
+- For an echo request, call the plugin's `echo` MCP tool with the supplied text and report the text returned by the tool. If the tool is unavailable, report the error.
 
 ## When This Skill Applies
 
@@ -52,13 +50,13 @@ skills/
 Skills support these frontmatter fields:
 
 - **name** (required): Skill identifier
-- **description** (required): Trigger conditions - describe when Claude should use this skill
+- **description** (required): Trigger conditions - describe when the assistant should use this skill
 - **version** (optional): Semantic version number
 - **license** (optional): License information or reference
 
 ## Writing Effective Descriptions
 
-The description field is crucial - it tells Claude when to invoke the skill.
+The description field is crucial - it tells the assistant when to invoke the skill.
 
 **Good description patterns:**
 

@@ -1,0 +1,11 @@
+{
+  "name": "palas-security",
+  "version": "1.1.0",
+  "description": "Review local files for exposed secrets and risky code patterns.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "palas-security",
+    "shortDescription": "Review local files for exposed secrets and risky code patterns.",
+    "category": "Developer Tools"
+  }
+}

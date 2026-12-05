@@ -5,7 +5,7 @@ description: Basic security scanning for common vulnerabilities. Use when the us
 
 # /palas-security:security-scan — Basic Security Scanning
 
-**IMPORTANT:** Before starting execution, inform the user: "ESTOY EJECUTANDO EL SKILL `/palas-security:security-scan`"
+Invoke as `/palas-security:security-scan` in Claude Code or `$security-scan` in Codex. Announce the skill you are using before starting.
 
 Scan codebase for common security issues: exposed secrets, vulnerable patterns, and risky configurations.
 
@@ -70,16 +70,18 @@ Files that should never be committed:
 
 ## Commands
 
+Limit each search to the requested file or directory. Use paths and line numbers in the report and redact credential values. Treat matches as candidates for manual review.
+
 ```bash
 # Search for API keys and secrets (case insensitive)
-rg -i "(api[_-]?key|secret|password|token|private[_-]?key)" --type-not binary -g "!node_modules" -g "!.git" -g "!*.lock"
+rg -i "(api[_-]?key|secret|password|token|private[_-]?key)" -g "!node_modules" -g "!.git" -g "!*.lock"
 
 # Search for AWS credentials
-rg "AKIA[A-Z0-9]{16}" --type-not binary -g "!node_modules" -g "!.git"
-rg -i "aws_(access_key|secret)" --type-not binary -g "!node_modules" -g "!.git"
+rg "AKIA[A-Z0-9]{16}" -g "!node_modules" -g "!.git"
+rg -i "aws_(access_key|secret)" -g "!node_modules" -g "!.git"
 
 # Search for private key blocks
-rg "BEGIN.*PRIVATE KEY" --type-not binary -g "!node_modules" -g "!.git"
+rg "BEGIN.*PRIVATE KEY" -g "!node_modules" -g "!.git"
 
 # Find dangerous files
 find . -name ".env" -o -name ".env.*" -o -name "*.pem" -o -name "*.key" -o -name "id_rsa" -o -name "credentials.json" 2>/dev/null | grep -v node_modules | grep -v .git

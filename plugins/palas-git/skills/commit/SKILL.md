@@ -5,7 +5,7 @@ description: Create well-structured git commits with consistent message format. 
 
 # /palas-git:commit — Create Consistent Git Commits
 
-**IMPORTANT:** Before starting execution, inform the user: "ESTOY EJECUTANDO EL SKILL `/palas-git:commit`"
+Invoke as `/palas-git:commit` in Claude Code or `$commit` in Codex. Announce the skill you are using before starting.
 
 Create git commits with well-structured, conventional commit messages. **All commit messages MUST be written in Spanish.**
 
@@ -112,6 +112,8 @@ git status
 ```
 
 ## Rules
+
+Preserve the configured human author and committer. Honor repository and user instructions on attribution. Check the actual staged diff and restrict the commit to the requested files.
 
 1. **Always write commit messages in Spanish** — subject and body must be in Spanish
 2. **Never use `git add -A`** — stage specific files to avoid accidents

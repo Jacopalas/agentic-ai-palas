@@ -1,8 +1,9 @@
 {
   "name": "palas-ejemplo",
-  "description": "An example Claude Code plugin with a command, a skill, and an MCP server configuration",
+  "description": "Explore a skill, a command and a local MCP tool.",
   "author": {
     "name": "Anthropic",
     "email": "support@anthropic.com"
-  }
+  },
+  "version": "1.1.0"
 }

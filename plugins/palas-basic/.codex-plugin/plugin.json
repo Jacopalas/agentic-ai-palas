@@ -1,0 +1,11 @@
+{
+  "name": "palas-basic",
+  "version": "1.2.0",
+  "description": "Format Markdown and clean NotebookLM documents and images.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "palas-basic",
+    "shortDescription": "Format Markdown and clean NotebookLM documents and images.",
+    "category": "Developer Tools"
+  }
+}

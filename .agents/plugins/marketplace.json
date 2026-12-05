@@ -15,6 +15,54 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Developer Tools"
+    },
+    {
+      "name": "palas-basic",
+      "source": {
+        "source": "local",
+        "path": "./plugins/palas-basic"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "palas-security",
+      "source": {
+        "source": "local",
+        "path": "./plugins/palas-security"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "palas-git",
+      "source": {
+        "source": "local",
+        "path": "./plugins/palas-git"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "palas-ejemplo",
+      "source": {
+        "source": "local",
+        "path": "./plugins/palas-ejemplo"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
     }
   ]
 }

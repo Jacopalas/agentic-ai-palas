@@ -1,10 +1,8 @@
-# palas-ejemplo — Plugin de Ejemplo
+# palas-ejemplo — Habilidad y herramienta MCP de ejemplo
 
-Un plugin completo de ejemplo que demuestra las opciones de extensión de Claude Code.
+El plugin incluye una habilidad que explica cómo escribir un `SKILL.md` y una herramienta local, `echo`, que devuelve el texto que recibe. Puedes probar ambas en Claude Code y Codex.
 
 ## Instalación en Claude Code
-
-Añade el catálogo de Palas una vez e instala `palas-ejemplo` desde la terminal:
 
 ```sh
 claude plugin marketplace add Jacopalas/agentic-ai-palas
@@ -12,100 +10,32 @@ claude plugin install palas-ejemplo@palas-plugins-official
 claude plugin list
 ```
 
-Busca `palas-ejemplo@palas-plugins-official` en la lista de instalados. [Instalación en escritorio y desinstalación](../../doc/instalacion.md)
+## Instalación en Codex
 
-## Estructura
-
-```
-palas-ejemplo/
-├── .claude-plugin/
-│   └── plugin.json        # Metadatos del plugin
-├── .mcp.json              # Configuración del servidor MCP
-├── commands/
-│   └── example-command.md # Definición del comando slash
-└── skills/
-    └── example-skill/
-        └── SKILL.md       # Definición de la habilidad
+```sh
+codex plugin marketplace add Jacopalas/agentic-ai-palas
+codex plugin add palas-ejemplo@palas-plugins-official
+codex plugin list --marketplace palas-plugins-official --json
 ```
 
-## Opciones de Extensión
+Añade el catálogo una sola vez. Busca `palas-ejemplo@palas-plugins-official` entre los plugins instalados. [Instalación en escritorio y desinstalación](../../doc/instalacion.md)
 
-### Comandos (`commands/`)
+## Primer uso
 
-Los comandos slash son invocados por el usuario mediante `/nombre-comando`. Se definen como archivos markdown con frontmatter:
+Prepara [uv y Python 3.11 o posterior](../../doc/dependencias.md#python-y-uv) para usar el servidor MCP. En la primera ejecución uv descarga el SDK. Abre una sesión nueva y escribe el mensaje de tu cliente:
 
-```yaml
----
-description: Descripción corta para /help
-argument-hint: <arg1> [arg-opcional]
-allowed-tools: [Read, Glob, Grep]
----
-```
+| Objetivo | Claude Code | Codex |
+| --- | --- | --- |
+| Ver una plantilla de habilidad | `/palas-ejemplo:example-skill Muestra un SKILL.md de ejemplo.` | `$example-skill Muestra un SKILL.md de ejemplo.` |
+| Probar el eco local | `/palas-ejemplo:example-skill Usa el eco MCP con el texto Hola Palas.` | `$example-skill Usa el eco MCP con el texto Hola Palas.` |
 
-**Campos del frontmatter:**
+En el segundo caso, acepta la llamada a `echo` si el cliente pide permiso. La actividad de la sesión debe mostrar la llamada y su resultado, `Hola Palas`. Si la herramienta no aparece, comprueba que la app puede ejecutar `uv` y abre una sesión nueva.
 
-| Campo | Descripción |
-|-------|-------------|
-| `description` | Descripción mostrada en /help |
-| `argument-hint` | Pistas sobre los argumentos del comando |
-| `allowed-tools` | Herramientas pre-aprobadas (reduce prompts de permisos) |
-| `model` | Sobrescribir el modelo (ej. "haiku", "sonnet", "opus") |
+Claude Code ofrece además el comando `/palas-ejemplo:example-command` para recibir una petición con argumentos. En Codex, escribe la misma petición después de `$example-skill`.
 
-### Habilidades (`skills/`)
+## Archivos del ejemplo
 
-Las habilidades son capacidades invocadas por el modelo. Crea un `SKILL.md` en un subdirectorio:
-
-```yaml
----
-name: nombre-habilidad
-description: Condiciones de activación para esta habilidad
-version: 1.0.0
----
-```
-
-**Diferencias clave:**
-
-| Tipo | Invocación | Uso |
-|------|------------|-----|
-| Comando | Usuario escribe `/comando` | Acciones explícitas solicitadas |
-| Habilidad | Claude la reconoce o el usuario la invoca | Guía contextual incorporada |
-
-### Servidores MCP (`.mcp.json`)
-
-Configura integración con herramientas externas mediante Model Context Protocol:
-
-```json
-{
-  "nombre-servidor": {
-    "type": "http",
-    "url": "https://mcp.example.com/api"
-  }
-}
-```
-
-**Tipos de conexión:**
-
-| Tipo | Descripción |
-|------|-------------|
-| `http` | Servidor HTTP/HTTPS |
-| `stdio` | Proceso local via stdin/stdout |
-| `sse` | Server-Sent Events |
-| `ws` | WebSocket |
-
-## Uso
-
-- `/palas-ejemplo:example-command <argumento>` — Ejecuta el comando slash de ejemplo
-- La habilidad de ejemplo se activa según el contexto de la tarea
-- El archivo MCP muestra una URL de ejemplo. Para usarlo, configura un servidor real.
-
-## Crear Tu Propio Plugin
-
-1. Copia esta estructura de directorios
-2. Modifica `plugin.json` con tu nombre y descripción
-3. Añade tus comandos en `commands/`
-4. Añade tus habilidades en `skills/`
-5. Configura servidores MCP si necesitas integración externa
-
-## Más Información
-
-Para más detalles sobre desarrollo de plugins de Claude Code, consulta la [documentación oficial](https://code.claude.com/docs/en/plugins).
+- [Habilidad compartida](skills/example-skill/SKILL.md)
+- [Comando de Claude Code](commands/example-command.md)
+- [Servidor de eco](scripts/echo_server.py)
+- [Configuración MCP de Claude Code](.mcp.json) y [de Codex](.codex-plugin/mcp.json)

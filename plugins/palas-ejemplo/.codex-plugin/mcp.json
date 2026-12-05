@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "palas-ejemplo": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--script",
+        "scripts/echo_server.py"
+      ],
+      "cwd": "."
+    }
+  }
+}

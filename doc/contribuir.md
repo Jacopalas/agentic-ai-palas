@@ -66,6 +66,8 @@ git checkout -b add-nombre-de-tu-skill
 
 Ver [`/plugins/palas-ejemplo`](../plugins/palas-ejemplo) como implementación de referencia.
 
+Para distribuir un plugin en ambos clientes, añade sus manifiestos en `.claude-plugin/plugin.json` y `.codex-plugin/plugin.json`, reutiliza la carpeta `skills/` y registra el mismo identificador en ambos catálogos del repositorio.
+
 Si tu habilidad necesita scripts, añádelos en un subdirectorio `scripts/`.
 
 ### 4. Idioma

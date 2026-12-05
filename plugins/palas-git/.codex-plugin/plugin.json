@@ -1,0 +1,11 @@
+{
+  "name": "palas-git",
+  "version": "1.1.0",
+  "description": "Prepare conventional commits for a Git project.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "palas-git",
+    "shortDescription": "Prepare conventional commits for a Git project.",
+    "category": "Developer Tools"
+  }
+}

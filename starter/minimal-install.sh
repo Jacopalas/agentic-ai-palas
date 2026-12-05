@@ -14,16 +14,27 @@ COMMANDS
 /plugin install palas-basic@palas-plugins-official
 /plugin install palas-security@palas-plugins-official
 /plugin install palas-git@palas-plugins-official
+/plugin install palas-ejemplo@palas-plugins-official
 COMMANDS
     fi
     cat <<'COMMANDS'
 /plugin install palas-multi-harness@palas-plugins-official
 ```
 
-Para usar Multi Harness en Codex, ejecuta en tu terminal:
+En Codex, añade el marketplace desde tu terminal e instala el plugin que necesites:
 
 ```sh
 codex plugin marketplace add Jacopalas/agentic-ai-palas
+COMMANDS
+    if [[ ${1:-all} == all ]]; then
+        cat <<'COMMANDS'
+codex plugin add palas-basic@palas-plugins-official
+codex plugin add palas-security@palas-plugins-official
+codex plugin add palas-git@palas-plugins-official
+codex plugin add palas-ejemplo@palas-plugins-official
+COMMANDS
+    fi
+    cat <<'COMMANDS'
 codex plugin add palas-multi-harness@palas-plugins-official
 ```
 COMMANDS

@@ -9,10 +9,10 @@ Palas reúne habilidades para la productividad personal y las tareas de negocio,
 | Plugin | Para qué sirve | Dónde instalarlo |
 | --- | --- | --- |
 | [palas-multi-harness](./plugins/palas-multi-harness/README.md) | Compartir instrucciones, reglas y habilidades de proyecto | Claude Code y Codex |
-| [palas-basic](./plugins/palas-basic/README.md) | Corregir Markdown y quitar marcas de agua de NotebookLM | Claude Code |
-| [palas-git](./plugins/palas-git/README.md) | Preparar commits con mensajes convencionales | Claude Code |
-| [palas-security](./plugins/palas-security/README.md) | Buscar secretos y patrones de código peligrosos | Claude Code |
-| [palas-ejemplo](./plugins/palas-ejemplo/README.md) | Consultar un ejemplo de comando, habilidad y configuración MCP | Claude Code |
+| [palas-basic](./plugins/palas-basic/README.md) | Corregir Markdown y quitar marcas de agua de NotebookLM | Claude Code y Codex |
+| [palas-git](./plugins/palas-git/README.md) | Preparar commits con mensajes convencionales | Claude Code y Codex |
+| [palas-security](./plugins/palas-security/README.md) | Buscar secretos y patrones de código peligrosos | Claude Code y Codex |
+| [palas-ejemplo](./plugins/palas-ejemplo/README.md) | Probar una habilidad y una herramienta MCP local de eco | Claude Code y Codex |
 
 ![Herramientas comunes de Palas para tus proyectos](./assets/infographic.svg)
 

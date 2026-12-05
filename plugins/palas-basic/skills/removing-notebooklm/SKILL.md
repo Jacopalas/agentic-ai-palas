@@ -5,7 +5,7 @@ description: Remove the NotebookLM watermark from PDFs (presentations) and image
 
 # /palas-basic:removing-notebooklm — Remove NotebookLM Watermark
 
-**IMPORTANT:** Before starting execution, inform the user: "ESTOY EJECUTANDO EL SKILL `/palas-basic:removing-notebooklm`"
+Invoke as `/palas-basic:removing-notebooklm` in Claude Code or `$removing-notebooklm` in Codex. Announce the skill you are using before starting.
 
 Remove the NotebookLM watermark from PDFs and images automatically.
 
@@ -36,6 +36,8 @@ This skill uses **zero-footprint dependency management**:
 
 No per-project setup required. Dependencies are cached globally and resolved on first run.
 
+If the sandbox cannot write the uv cache or download dependencies, use a Python environment that already has the dependencies below, or ask the user to prepare them. Do not copy the whole cache.
+
 ### Dependencies (declared inline in script)
 
 - `Pillow` — Image processing
@@ -45,14 +47,14 @@ No per-project setup required. Dependencies are cached globally and resolved on 
 
 ## Command
 
-Replace `<plugin-path>` with the actual path to this plugin's installation directory.
+Resolve `<plugin-path>` from the directory containing this installed SKILL.md (two levels up). Quote the full script and configuration paths, and run in the user's project.
 
 ```bash
 # Default output (adds _clean suffix)
-uv run <plugin-path>/skills/removing-notebooklm/scripts/removing-notebooklm.py "<file>"
+uv run "<plugin-path>/skills/removing-notebooklm/scripts/removing-notebooklm.py" "<file>"
 
 # Custom output path
-uv run <plugin-path>/skills/removing-notebooklm/scripts/removing-notebooklm.py "<file>" --output "<output>"
+uv run "<plugin-path>/skills/removing-notebooklm/scripts/removing-notebooklm.py" "<file>" --output "<output>"
 ```
 
 ## Examples

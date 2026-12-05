@@ -5,7 +5,7 @@ description: Validate and fix markdown formatting in files and folders. Use when
 
 # /palas-basic:fixing-markdown — Validate and Fix Markdown
 
-**IMPORTANT:** Before starting execution, inform the user: "ESTOY EJECUTANDO EL SKILL `/palas-basic:fixing-markdown`"
+Invoke as `/palas-basic:fixing-markdown` in Claude Code or `$fixing-markdown` in Codex. Announce the skill you are using before starting.
 
 Run `markdownlint-cli2` + `fix_md_extra.py` + `prettier` to auto-fix markdown formatting issues.
 
@@ -73,42 +73,42 @@ This skill uses **zero-footprint dependency management**:
 - `pnpm` — [https://pnpm.io/](https://pnpm.io/)
 - `uv` — [https://docs.astral.sh/uv/](https://docs.astral.sh/uv/)
 
-No per-project setup required. Dependencies are cached globally and resolved on first run.
+No per-project setup required. Dependencies are cached and resolved on first run. If a sandbox restricts the package caches, use already installed markdownlint-cli2 and prettier binaries and run the dependency-free Python script with Python 3.11+. Report any missing tool.
 
 ## Commands
 
-Replace `<plugin-path>` with the actual path to this plugin's installation directory.
+Resolve `<plugin-path>` from the directory containing this installed SKILL.md (two levels up). Quote the full script and configuration paths, and run in the user's project.
 
 ### Single File
 
 ```bash
 # Step 1: Fix structural issues (ALWAYS run, ignore exit code)
-pnpm dlx markdownlint-cli2 --config <plugin-path>/skills/fixing-markdown/.markdownlint-cli2.jsonc --fix "path/to/file.md"
+pnpm dlx markdownlint-cli2 --config "<plugin-path>/skills/fixing-markdown/.markdownlint-cli2.jsonc" --fix "path/to/file.md"
 
 # Step 2: Fix issues markdownlint cannot auto-fix (MD040, MD025)
-uv run <plugin-path>/skills/fixing-markdown/scripts/fix_md_extra.py "path/to/file.md"
+uv run "<plugin-path>/skills/fixing-markdown/scripts/fix_md_extra.py" "path/to/file.md"
 
 # Step 3: Format (ALWAYS run, even if previous steps had errors)
-pnpm dlx prettier --config <plugin-path>/skills/fixing-markdown/.prettierrc --write "path/to/file.md"
+pnpm dlx prettier --config "<plugin-path>/skills/fixing-markdown/.prettierrc" --write "path/to/file.md"
 
 # Step 4: Check remaining errors (if any, fix manually)
-pnpm dlx markdownlint-cli2 --config <plugin-path>/skills/fixing-markdown/.markdownlint-cli2.jsonc "path/to/file.md"
+pnpm dlx markdownlint-cli2 --config "<plugin-path>/skills/fixing-markdown/.markdownlint-cli2.jsonc" "path/to/file.md"
 ```
 
 ### Folder (recursive)
 
 ```bash
 # Step 1: Fix structural issues (exclude .agent/, ignore exit code)
-pnpm dlx markdownlint-cli2 --config <plugin-path>/skills/fixing-markdown/.markdownlint-cli2.jsonc --fix "path/to/folder/**/*.md" "#.agent"
+pnpm dlx markdownlint-cli2 --config "<plugin-path>/skills/fixing-markdown/.markdownlint-cli2.jsonc" --fix "path/to/folder/**/*.md" "#**/.agent/**"
 
 # Step 2: Fix issues markdownlint cannot auto-fix (MD040, MD025)
-uv run <plugin-path>/skills/fixing-markdown/scripts/fix_md_extra.py "path/to/folder"
+uv run "<plugin-path>/skills/fixing-markdown/scripts/fix_md_extra.py" "path/to/folder"
 
 # Step 3: Format (exclude .agent/, ALWAYS run)
-pnpm dlx prettier --config <plugin-path>/skills/fixing-markdown/.prettierrc --write "path/to/folder/**/*.md" --ignore-pattern ".agent/**"
+pnpm dlx prettier --config "<plugin-path>/skills/fixing-markdown/.prettierrc" --write "path/to/folder/**/*.md" "!**/.agent/**"
 
 # Step 4: Check remaining errors
-pnpm dlx markdownlint-cli2 --config <plugin-path>/skills/fixing-markdown/.markdownlint-cli2.jsonc "path/to/folder/**/*.md" "#.agent"
+pnpm dlx markdownlint-cli2 --config "<plugin-path>/skills/fixing-markdown/.markdownlint-cli2.jsonc" "path/to/folder/**/*.md" "#**/.agent/**"
 ```
 
 ### Root Directory (`.`)
@@ -117,16 +117,16 @@ When target is `.` or root, always exclude `.agent/`:
 
 ```bash
 # Step 1: Fix structural issues (ignore exit code)
-pnpm dlx markdownlint-cli2 --config <plugin-path>/skills/fixing-markdown/.markdownlint-cli2.jsonc --fix "**/*.md" "#.agent"
+pnpm dlx markdownlint-cli2 --config "<plugin-path>/skills/fixing-markdown/.markdownlint-cli2.jsonc" --fix "**/*.md" "#**/.agent/**"
 
 # Step 2: Fix issues markdownlint cannot auto-fix (MD040, MD025)
-uv run <plugin-path>/skills/fixing-markdown/scripts/fix_md_extra.py "."
+uv run "<plugin-path>/skills/fixing-markdown/scripts/fix_md_extra.py" "."
 
 # Step 3: Format (ALWAYS run)
-pnpm dlx prettier --config <plugin-path>/skills/fixing-markdown/.prettierrc --write "**/*.md" --ignore-pattern ".agent/**"
+pnpm dlx prettier --config "<plugin-path>/skills/fixing-markdown/.prettierrc" --write "**/*.md" "!**/.agent/**"
 
 # Step 4: Check remaining errors
-pnpm dlx markdownlint-cli2 --config <plugin-path>/skills/fixing-markdown/.markdownlint-cli2.jsonc "**/*.md" "#.agent"
+pnpm dlx markdownlint-cli2 --config "<plugin-path>/skills/fixing-markdown/.markdownlint-cli2.jsonc" "**/*.md" "#**/.agent/**"
 ```
 
 ## Examples
