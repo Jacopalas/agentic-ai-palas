@@ -22,19 +22,20 @@ Si quieres compartir un proyecto entre Claude Code y Codex, empieza por la [guí
 
 Cada habilidad tiene sus propios [requisitos de ejecución](./doc/dependencias.md). La instalación desde el catálogo se puede comprobar antes de preparar esas herramientas.
 
-## Starter opcional para Claude Code
+<details>
+<summary>Opcional: crear un archivo de instrucciones para Claude Code</summary>
 
-Si quieres una plantilla de instrucciones para Claude Code, ejecuta este comando desde la carpeta del proyecto en Bash (Git Bash en Windows). El script crea `.claude/CLAUDE.md` cuando procede y muestra los comandos de instalación. Instalar desde el marketplace es un paso independiente.
+Si estás instalando o probando un plugin, puedes saltarte este apartado. Sigue el [manual de instalación](./doc/instalacion.md).
+
+Usa esta plantilla si quieres escribir indicaciones que Claude Code pueda consultar al trabajar en tu proyecto, por ejemplo, qué comando usar para ejecutar las pruebas. En un proyecto nuevo, el script crea `.claude/CLAUDE.md` con un apartado «Notas del proyecto» que puedes editar. Si ya tienes un archivo de instrucciones de Claude Code, lo conserva.
+
+Para crear la plantilla, ejecuta este comando desde la carpeta del proyecto en Bash (Git Bash en Windows):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Jacopalas/agentic-ai-palas/main/starter/minimal-install.sh | bash
 ```
 
-Con `--multi-harness`, el starter solo muestra instrucciones y deja la carpeta intacta:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/Jacopalas/agentic-ai-palas/main/starter/minimal-install.sh | bash -s -- --multi-harness
-```
+</details>
 
 ## Contribuir al proyecto
 
