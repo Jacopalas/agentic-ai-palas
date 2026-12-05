@@ -55,7 +55,7 @@ Para añadir el catálogo desde GitHub necesitas conexión a Internet. Si el cli
    codex plugin list --marketplace palas-plugins-official --json
    ```
 
-   En la lista `installed` debe aparecer `palas-multi-harness`, con `installed` y `enabled` a `true`.
+   Busca el nombre del plugin que hayas elegido en la lista `installed`. Los campos `installed` y `enabled` deben valer `true`. Si solo querías comprobar la instalación, puedes pasar directamente al paso 4. Para usarlo, consulta [Usar los plugins en Codex CLI para Windows](#usar-los-plugins-en-codex-cli-para-windows).
 4. Si quieres desinstalarlo, ejecuta:
 
    ```sh
@@ -64,6 +64,18 @@ Para añadir el catálogo desde GitHub necesitas conexión a Internet. Si el cli
    ```
 
    El plugin debe desaparecer de `installed`. Si era el único instalado, verás `"installed": []`.
+
+### Usar los plugins en Codex CLI para Windows
+
+En Windows se usan los mismos comandos de instalación del apartado anterior. Para ejecutar una habilidad, prepara sus [dependencias](./dependencias.md), abre una terminal local en la carpeta del proyecto e inicia una sesión nueva con `codex`. Escribe la petición en el chat de Codex.
+
+| Plugin instalado | Qué puedes pedir en Codex |
+| --- | --- |
+| `palas-multi-harness` | En un proyecto nuevo, escribe `$palas-multi-harness Inicializa este proyecto y muéstrame el diff`. Cuando hayas revisado los cambios, pide `sync` y después `verify`. |
+| `palas-basic` | Para Markdown, escribe `$fixing-markdown Corrige el formato de README.md`. Para una imagen PNG o un PDF, escribe `$removing-notebooklm Quita la marca de agua de diapositivas.pdf`. Sustituye el nombre por el de tu archivo. |
+| `palas-git` | Prepara los archivos con `git add` y escribe `$commit Crea un commit en español con los cambios preparados`. |
+| `palas-security` | Escribe `$security-scan Revisa este proyecto e indica los archivos y líneas con posibles secretos sin mostrar sus valores`. |
+| `palas-ejemplo` | Escribe `$example-skill Muestra una plantilla mínima de habilidad`. Para usar el MCP, escribe `$example-skill Usa echo con el texto Hola`. Si Codex pide permiso para llamar a `echo`, autoriza la llamada. La herramienta debe devolver `Hola`. |
 
 ## Claude Desktop
 

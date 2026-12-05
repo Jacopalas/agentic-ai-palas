@@ -6,13 +6,15 @@ Palas reúne habilidades para la productividad personal y las tareas de negocio,
 
 ## Catálogo
 
-| Plugin | Para qué sirve | Dónde instalarlo |
-| --- | --- | --- |
-| [palas-multi-harness](./plugins/palas-multi-harness/README.md) | Compartir instrucciones, reglas y habilidades de proyecto | Claude Code y Codex |
-| [palas-basic](./plugins/palas-basic/README.md) | Corregir Markdown y quitar marcas de agua de NotebookLM | Claude Code y Codex |
-| [palas-git](./plugins/palas-git/README.md) | Preparar commits con mensajes convencionales | Claude Code y Codex |
-| [palas-security](./plugins/palas-security/README.md) | Buscar secretos y patrones de código peligrosos | Claude Code y Codex |
-| [palas-ejemplo](./plugins/palas-ejemplo/README.md) | Probar una habilidad y una herramienta MCP local de eco | Claude Code y Codex |
+Los cinco plugins se pueden instalar en Claude Code y en Codex.
+
+| Plugin | Uso comprobado en Codex CLI para Windows |
+| --- | --- |
+| [palas-multi-harness](./plugins/palas-multi-harness/README.md) | Inicializar un proyecto, sincronizar sus archivos de instrucciones y comprobar su estado con `init`, `sync` y `verify`. |
+| [palas-basic](./plugins/palas-basic/README.md) | Corregir el formato Markdown y quitar marcas de agua de NotebookLM en PNG y PDF. |
+| [palas-git](./plugins/palas-git/README.md) | Crear un commit convencional en español con los cambios preparados y la identidad configurada en Git. |
+| [palas-security](./plugins/palas-security/README.md) | Detectar posibles secretos y archivos sensibles como `.env`, e indicar dónde aparecen sin mostrar sus valores. |
+| [palas-ejemplo](./plugins/palas-ejemplo/README.md) | Generar una plantilla de habilidad y llamar a la herramienta MCP local `echo` para recuperar el texto enviado. |
 
 ![Herramientas comunes de Palas para tus proyectos](./assets/infographic.svg)
 
