@@ -1,0 +1,29 @@
+version: 2
+main: main.md
+banner: Generated from .multi-harness/main.md. Edit the project masters and run multi-harness sync.
+harnesses:
+  claude:
+    name: Claude Code
+    entry: .claude/CLAUDE.md
+    title: CLAUDE.md
+    rules: .claude/rules
+    context: .claude/context
+    skills: .claude/skills
+    invoke: /
+    max_bytes: null
+    warn_bytes: null
+  codex:
+    name: Codex
+    entry: AGENTS.md
+    title: AGENTS.md
+    rules: .codex/rules
+    context: .codex/context
+    skills: .agents/skills
+    invoke: $
+    max_bytes: 32768
+    warn_bytes: 28672
+only:
+  codex: ["skills/*/agents/openai.yaml"]
+budgets:
+  description_chars: 1024
+  skill_lines: 500

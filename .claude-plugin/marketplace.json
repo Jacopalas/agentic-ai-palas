@@ -1,0 +1,90 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "palas-plugins-official",
+  "description": "Directorio de plugins de Palas: herramientas de productividad y habilidades especializadas para PYMEs",
+  "owner": {
+    "name": "Jacopalas",
+    "email": "jacopalas@example.com"
+  },
+  "plugins": [
+    {
+      "name": "palas-basic",
+      "description": "Habilidades de IA para tu negocio y proyectos: herramientas básicas comunes reutilizables en cualquier contexto. Incluye corrección de markdown y eliminación de marcas de agua de NotebookLM.",
+      "version": "1.1.0",
+      "author": {
+        "name": "Jacopalas"
+      },
+      "source": "./plugins/palas-basic",
+      "category": "productivity",
+      "homepage": "https://github.com/Jacopalas/agentic-ai-palas/tree/main/plugins/palas-basic",
+      "license": "MIT",
+      "keywords": [
+        "markdown",
+        "linting",
+        "watermark",
+        "notebooklm",
+        "productivity"
+      ]
+    },
+    {
+      "name": "palas-security",
+      "description": "Habilidades de IA relacionadas con seguridad para tu negocio y proyectos. Incluye escaneo de secretos, vulnerabilidades y patrones de código peligrosos.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Jacopalas"
+      },
+      "source": "./plugins/palas-security",
+      "category": "security",
+      "homepage": "https://github.com/Jacopalas/agentic-ai-palas/tree/main/plugins/palas-security",
+      "license": "MIT",
+      "keywords": [
+        "security",
+        "scanning",
+        "secrets",
+        "vulnerabilities",
+        "audit"
+      ]
+    },
+    {
+      "name": "palas-git",
+      "description": "Habilidades de IA para trabajar con git en tu negocio y proyectos. Incluye commits bien estructurados con formato convencional.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Jacopalas"
+      },
+      "source": "./plugins/palas-git",
+      "category": "productivity",
+      "homepage": "https://github.com/Jacopalas/agentic-ai-palas/tree/main/plugins/palas-git",
+      "license": "MIT",
+      "keywords": [
+        "git",
+        "commit",
+        "version-control",
+        "conventional-commits"
+      ]
+    },
+    {
+      "name": "palas-ejemplo",
+      "description": "Ejemplo de plugin para Claude Code con un comando, una habilidad y una configuración MCP",
+      "version": "1.0.0",
+      "author": {
+        "name": "Anthropic",
+        "email": "support@anthropic.com"
+      },
+      "source": "./plugins/palas-ejemplo",
+      "category": "development",
+      "homepage": "https://github.com/Jacopalas/agentic-ai-palas/tree/main/plugins/palas-ejemplo"
+    },
+    {
+      "name": "palas-multi-harness",
+      "version": "0.5.0",
+      "description": "Manage shared project instructions and skills for Claude Code and Codex.",
+      "author": {
+        "name": "Jacopalas"
+      },
+      "license": "MIT",
+      "source": "./plugins/palas-multi-harness",
+      "category": "development"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "palas-ejemplo",
+  "description": "An example Claude Code plugin with a command, a skill, and an MCP server configuration",
+  "author": {
+    "name": "Anthropic",
+    "email": "support@anthropic.com"
+  }
+}

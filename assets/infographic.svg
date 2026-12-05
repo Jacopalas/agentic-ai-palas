@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title description" viewBox="0 0 540 461">
+  <title id="title">Palas Marketplace</title>
+  <desc id="description">Herramientas comunes para proyectos. Multi Harness comparte instrucciones entre Claude Code y Codex.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0" style="stop-color:#1a1a2e"/>
+      <stop offset="1" style="stop-color:#16213e"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0" style="stop-color:#e94560"/>
+      <stop offset="1" style="stop-color:#ff6b6b"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0" style="stop-color:#7ee787"/>
+      <stop offset="1" style="stop-color:#56d364"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0" style="stop-color:#58a6ff"/>
+      <stop offset="1" style="stop-color:#79c0ff"/>
+    </linearGradient>
+    <linearGradient id="yellow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0" style="stop-color:#f0883e"/>
+      <stop offset="1" style="stop-color:#ffa657"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="540" height="461" fill="url(#bg)"/>
+
+  <!-- Title -->
+  <text x="270" y="45" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="28" font-weight="bold">Palas Marketplace</text>
+  <text x="270" y="70" text-anchor="middle" fill="#8892b0" font-family="system-ui, sans-serif" font-size="14">Plugins de productividad para tus proyectos</text>
+
+  <g font-family="system-ui, sans-serif">
+    <text x="30" y="106" fill="#ffffff" font-size="16" font-weight="bold">Herramientas comunes</text>
+    <g transform="translate(30 120)">
+      <rect width="234" height="82" rx="10" fill="#1f2937"/>
+      <rect width="234" height="4" rx="2" fill="url(#accent)"/>
+      <text x="14" y="27" fill="#ffffff" font-size="15" font-weight="bold">palas-basic</text>
+      <text x="14" y="49" fill="#7ee787" font-family="monospace" font-size="12">fixing-markdown</text>
+      <text x="14" y="67" fill="#7ee787" font-family="monospace" font-size="12">removing-notebooklm</text>
+    </g>
+    <g transform="translate(276 120)">
+      <rect width="234" height="82" rx="10" fill="#1f2937"/>
+      <rect width="234" height="4" rx="2" fill="url(#blue)"/>
+      <text x="14" y="27" fill="#ffffff" font-size="15" font-weight="bold">palas-multi-harness</text>
+      <text x="14" y="49" fill="#c1ccdf" font-size="13">Instrucciones compartidas</text>
+      <text x="14" y="67" fill="#7ee787" font-size="12">Claude Code y Codex</text>
+    </g>
+    <g transform="translate(30 215)">
+      <rect width="234" height="66" rx="10" fill="#1f2937"/>
+      <rect width="234" height="4" rx="2" fill="url(#green)"/>
+      <text x="14" y="27" fill="#ffffff" font-size="15" font-weight="bold">palas-git</text>
+      <text x="14" y="50" fill="#7ee787" font-family="monospace" font-size="12">commit</text>
+    </g>
+    <g transform="translate(276 215)">
+      <rect width="234" height="66" rx="10" fill="#1f2937"/>
+      <rect width="234" height="4" rx="2" fill="url(#yellow)"/>
+      <text x="14" y="27" fill="#ffffff" font-size="15" font-weight="bold">palas-security</text>
+      <text x="14" y="50" fill="#7ee787" font-family="monospace" font-size="12">security-scan</text>
+    </g>
+  </g>
+
+  <g stroke="#e94560" stroke-width="2" fill="none" stroke-dasharray="4,4">
+    <path d="M147 281v16h246v-16 M270 297v23 M105 341v-21h330v21 M270 320v21"/>
+  </g>
+  <circle cx="270" cy="320" r="4" fill="#e94560"/>
+  <g transform="translate(0 36)">
+  <!-- Three projects row -->
+  <!-- Project 1 -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="305" width="150" height="65" rx="10" fill="#1f2937"/>
+  </g>
+  <text x="105" y="330" text-anchor="middle" fill="#7ee787" font-family="monospace" font-size="11">tu-app-web/</text>
+  <text x="105" y="350" text-anchor="middle" fill="#8892b0" font-family="system-ui, sans-serif" font-size="9">TypeScript • Next • API</text>
+
+  <!-- Project 2 -->
+  <g filter="url(#shadow)">
+    <rect x="195" y="305" width="150" height="65" rx="10" fill="#1f2937"/>
+  </g>
+  <text x="270" y="330" text-anchor="middle" fill="#7ee787" font-family="monospace" font-size="11">tu-negocio/</text>
+  <text x="270" y="350" text-anchor="middle" fill="#8892b0" font-family="system-ui, sans-serif" font-size="9">Ventas • Facturas • Docs</text>
+
+  <!-- Project 3 -->
+  <g filter="url(#shadow)">
+    <rect x="360" y="305" width="150" height="65" rx="10" fill="#1f2937"/>
+  </g>
+  <text x="435" y="330" text-anchor="middle" fill="#7ee787" font-family="monospace" font-size="11">tu-aprendizaje/</text>
+  <text x="435" y="350" text-anchor="middle" fill="#8892b0" font-family="system-ui, sans-serif" font-size="9">Notas • Investigación</text>
+
+  <!-- Bottom bar -->
+  <rect x="70" y="385" width="400" height="3" rx="1.5" fill="url(#accent)"/>
+  <text x="270" y="410" text-anchor="middle" fill="#8892b0" font-family="system-ui, sans-serif" font-size="11">Instala solo lo que necesites • Usa en cualquier proyecto</text>
+  </g>
+</svg>

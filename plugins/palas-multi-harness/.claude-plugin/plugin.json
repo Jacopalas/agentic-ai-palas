@@ -1,0 +1,9 @@
+{
+  "name": "palas-multi-harness",
+  "version": "0.5.0",
+  "description": "Manage shared project instructions and skills for Claude Code and Codex.",
+  "author": {
+    "name": "Jacopalas"
+  },
+  "license": "MIT"
+}

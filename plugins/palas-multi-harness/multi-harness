@@ -1,0 +1,80 @@
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["PyYAML>=6,<7"]
+# ///
+"""Manage a project's native harness files."""
+
+import argparse
+import sys
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+
+import yaml
+
+from multi_harness.adopt import adopt
+from multi_harness.deploy import apply, initialize, plan
+from multi_harness.lifecycle import status, upgrade
+from multi_harness.state import TOOL_VERSION, worktree_guard
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "command",
+        choices=("init", "adopt", "diff", "sync", "verify", "status", "upgrade"),
+    )
+    parser.add_argument(
+        "--root",
+        type=Path,
+        default=Path.cwd(),
+        help="project root (default: current directory)",
+    )
+    parser.add_argument("--version", action="version", version=TOOL_VERSION)
+    parser.add_argument(
+        "--dry-run", action="store_true", help="preview adoption or upgrade"
+    )
+    args = parser.parse_args()
+    if args.dry_run and args.command not in ("adopt", "upgrade"):
+        parser.error("--dry-run applies to adopt and upgrade")
+    root = args.root.resolve(strict=True)
+    if args.command == "status":
+        return status(root)
+    if args.command in ("adopt", "upgrade"):
+        operation = adopt if args.command == "adopt" else upgrade
+        if args.dry_run:
+            return operation(root, True)
+        with worktree_guard(root, bootstrap=args.command == "adopt"):
+            return operation(root, False)
+    if args.command == "init":
+        with worktree_guard(root, bootstrap=True):
+            initialize(root)
+        print("initialized .multi-harness/")
+        return 0
+    if args.command == "sync":
+        with worktree_guard(root):
+            preview = plan(root)
+            for line in preview.lines():
+                print(line, flush=True)
+            apply(root, preview)
+        return 0
+    preview = plan(root)
+    for line in preview.lines(details=args.command == "diff"):
+        print(line)
+    dirty = preview.changes or preview.lock != preview.final_lock
+    return int(bool(preview.errors or (args.command == "verify" and dirty)))
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (
+        OSError,
+        ValueError,
+        KeyError,
+        TypeError,
+        AttributeError,
+        yaml.YAMLError,
+    ) as exc:
+        sys.exit(f"error: {exc}")
